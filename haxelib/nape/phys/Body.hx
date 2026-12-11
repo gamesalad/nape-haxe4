@@ -268,6 +268,32 @@ class Body extends Interactor{
     inline function get_retiringArbiters():Int{
         return zpp_inner.retiringArbiters;
     }
+    /**
+     * gamesalad: give this body, then its shapes, fresh interactor ids, in
+     * the order a new body and its shapes take them (shapes in the order of
+     * their current ids, i.e. the order they were created in).
+     * <br/>
+     * The space orders shape pairs and arbiters by id, so a reused body
+     * that kept its old (smaller) ids would be paired and solved in a
+     * different order than a new body in its place. Call it only on a body
+     * that is in no space and has no callback sets left (none of its
+     * arbiters still pending); throws otherwise.
+     */
+    public function renewIds():Void{
+        if(zpp_inner.space!=null)throw "Error: Body::renewIds on a body in a Space";
+        if(!zpp_inner.cbsets.empty())throw "Error: Body::renewIds with callback sets left";
+        var shapes:Array<zpp_nape.shape.ZPP_Shape>=[];
+        var it=zpp_inner.shapes.begin();
+        while(it!=null){
+            var s=it.elem();
+            if(!s.cbsets.empty())throw "Error: Body::renewIds with shape callback sets left";
+            shapes.push(s);
+            it=it.next;
+        }
+        shapes.sort(function(a,b)return a.id-b.id);
+        zpp_inner.renewId();
+        for(s in shapes)s.renewId();
+    }
     #if nape_swc@:isVar #end
     public var isBullet(get,set):Bool;
     inline function get_isBullet():Bool{
