@@ -417,6 +417,10 @@ class ZPP_Interactor{
         else if(isShape())ishape.__immutable_midstep(n);
         else icompound.__imutable_midstep(n);
     }
+    /** gamesalad: take the next interactor id, as a new interactor would. */
+    public function renewId(){
+        id=ZPP_ID.Interactor();
+    }
     public function new(){
         id=ZPP_ID.Interactor();
         cbsets=new ZNPList_ZPP_CallbackSet();
