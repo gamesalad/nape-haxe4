@@ -206,6 +206,10 @@ class ZPP_Body extends ZPP_Interactor{
     }
     public var space:ZPP_Space=null;
     public var arbiters:ZNPList_ZPP_Arbiter=null;
+    /** gamesalad: arbiters lazily retired (cleared) that still reference this
+        body. They sit in the space's arbiter lists until the next step's
+        prestep fires their END callbacks and frees them. */
+    public var retiringArbiters:Int=0;
     public var wrap_arbiters:ArbiterList=null;
     public var constraints:ZNPList_ZPP_Constraint=null;
     public var wrap_constraints:ConstraintList=null;
