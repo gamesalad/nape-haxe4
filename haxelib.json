@@ -1,0 +1,8 @@
+{
+    "name":         "nape-haxe4",
+    "url":          "https://github.com/gamesalad/nape-haxe4",
+    "license":      "BSD",
+    "classPath":    "haxelib",
+    "description":  "GameSalad fork of nape-haxe4 2.0.22, vendored as a submodule. Library sources are haxelib/ (edited directly; cx-src is not regenerated).",
+    "version":      "2.0.22"
+}
