@@ -5449,6 +5449,7 @@ class ZPP_Space{
                                                 if(!res)throw "assert("+"callbackset!=null"+") :: "+("end arbiter with no callbackset");
                                                 #end
                                             };
+                                            if(callbackset!=null){
                                             callbackset.remove_arb(arb);
                                             ZPP_CbSet.find_all(cb1,cb2,ZPP_Flags.id_CbEvent_END,function(listener:ZPP_InteractionListener){
                                                 if((listener.itype&arb.type)!=0&&callbackset.empty_arb(listener.itype)){
@@ -5460,6 +5461,7 @@ class ZPP_Space{
                                             });
                                             if(callbackset.really_empty()){
                                                 remove_callbackset(callbackset);
+                                            }
                                             }
                                         }
                                     };
