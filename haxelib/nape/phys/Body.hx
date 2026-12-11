@@ -254,6 +254,20 @@ class Body extends Interactor{
      * tunnelling against the kinematic.
      * @default false
      */
+    /**
+     * gamesalad: number of arbiters that were retired by removing this body
+     * (or one of its shapes) from a Space, or by an interaction change, and
+     * that the Space has not freed yet. They still reference this body and
+     * its shapes, and the Space frees them in its next step (firing END
+     * callbacks). A body is only safe to add back to a Space, or to reuse,
+     * once this is 0: an arbiter still pending would otherwise end the new
+     * interaction's callback set for the same shape pair.
+     */
+    #if nape_swc@:isVar #end
+    public var retiringArbiters(get,never):Int;
+    inline function get_retiringArbiters():Int{
+        return zpp_inner.retiringArbiters;
+    }
     #if nape_swc@:isVar #end
     public var isBullet(get,set):Bool;
     inline function get_isBullet():Bool{

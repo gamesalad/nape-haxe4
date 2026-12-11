@@ -277,6 +277,8 @@ class ZPP_Arbiter{
             #end
         };
         cleared=true;
+        b1.retiringArbiters++;
+        b2.retiringArbiters++;
         if(b==null||(b2==b))b1.arbiters.inlined_remove(this);
         if(b==null||(b1==b))b2.arbiters.inlined_remove(this);
         if(pair!=null){
@@ -346,6 +348,10 @@ class ZPP_Arbiter{
                 pair.arb=null;
                 pair=null;
             }
+        }
+        else{
+            b1.retiringArbiters--;
+            b2.retiringArbiters--;
         }
         b1=b2=null;
         active=false;
